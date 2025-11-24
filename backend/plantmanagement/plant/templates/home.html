@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w3-container w3-padding-32" id="plants">
+  <h3 class="w3-border-bottom w3-border-light-grey w3-padding-16">Plants</h3>
+  <p>This is a plant management system.</p>
+  <p><button onclick="document.getElementById('addPlantModal').style.display='block'" class="w3-button w3-light-grey w3-block">Add Plant</button></p>
+  <p><button onclick="openResearcherModal()" class="w3-button w3-light-grey w3-block">Add Researcher</button></p>
+</div>
+
+<div class="w3-row-padding w3-grayscale">
+  {% for plant in plants %}
+  <div class="w3-col l3 m6 w3-margin-bottom">
+    {% if plant.image_path %}
+      <img src="/media/{{ plant.image_path }}" alt="{{ plant.plant_species }}" style="width:100%; height:200px; object-fit:cover;">
+    {% else %}
+      <div style="width:100%; height:200px; background:#f1f1f1; display:flex; align-items:center; justify-content:center;">No Image</div>
+    {% endif %}
+    <h3>{{ plant.plant_species }}</h3>
+    <p class="w3-opacity">{{ plant.sampling_date }}</p>
+    <b>Plant Common Name: </b><span>{{ plant.plant_common_name }}</span><br>
+    <b>Growth Stage: </b><span>{{ plant.growth_stage }}</span><br>
+    <b>Description: </b><span>{{ plant.description }}</span><br>
+    <b>Location: </b><span>{{ plant.sampling_location.latitude }}, {{ plant.sampling_location.longitude }}</span><br>
+    <b>Address: </b><span>{{ plant.sampling_location.location.barangay }}, {{ plant.sampling_location.location.city }}, {{ plant.sampling_location.location.province }}, {{ plant.sampling_location.location.region }}, {{ plant.sampling_location.location.country }}</span><br>
+    <b>Soil Composition: </b><span>{{ plant.sampling_location.environmental_conditions_id.soil_composition }}</span><br>
+    <b>Temperature: </b><span>{{ plant.sampling_location.environmental_conditions_id.temperature }}°C</span><br>
+    <b>Humidity: </b><span>{{ plant.sampling_location.environmental_conditions_id.humidity }}%</span><br>
+    <b>Altitude: </b><span>{{ plant.sampling_location.environmental_conditions_id.altitude }}m</span><br>
+    <b>Topography: </b><span>{{ plant.sampling_location.environmental_conditions_id.topography }}</span><br>
+  </div>
+  {% empty %}
+  <div class="w3-col">
+    <p>No plants added yet. Click "Add Plant" to get started!</p>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="w3-container w3-padding-32" id="manageplants">
+  <h3 class="w3-border-bottom w3-border-light-grey w3-padding-16">Edit Plants</h3>
+</div>
+
+<div class="w3-row-padding">
+  {% for plant in plants %}
+  <div class="w3-col l3 m6 w3-margin-bottom">
+    {% if plant.image_path %}
+      <img src="/media/{{ plant.image_path }}" alt="{{ plant.plant_species }}" style="width:100%; height:200px; object-fit:cover;">
+    {% else %}
+      <div style="width:100%; height:200px; background:#f1f1f1; display:flex; align-items:center; justify-content:center;">No Image</div>
+    {% endif %}
+    <h3>{{ plant.plant_species }}</h3>
+    <p class="w3-opacity">{{ plant.sampling_date }}</p>
+    <b>Plant Common Name: </b><span>{{ plant.plant_common_name }}</span><br>
+    <b>Growth Stage: </b><span>{{ plant.growth_stage }}</span><br>
+    <b>Description: </b><span>{{ plant.description }}</span><br>
+    <b>Location: </b><span>{{ plant.sampling_location.latitude }}, {{ plant.sampling_location.longitude }}</span><br>
+    <b>Address: </b><span>{{ plant.sampling_location.location.barangay }}, {{ plant.sampling_location.location.city }}</span><br>
+    <b>Soil Composition: </b><span>{{ plant.sampling_location.environmental_conditions_id.soil_composition }}</span><br>
+    <b>Temperature: </b><span>{{ plant.sampling_location.environmental_conditions_id.temperature }}°C</span><br>
+    <b>Humidity: </b><span>{{ plant.sampling_location.environmental_conditions_id.humidity }}%</span><br>
+    <b>Altitude: </b><span>{{ plant.sampling_location.environmental_conditions_id.altitude }}m</span><br>
+    <b>Topography: </b><span>{{ plant.sampling_location.environmental_conditions_id.topography }}</span><br>
+    <p><button class="w3-button w3-light-grey w3-block" onclick="editPlant({
+      id: {{ plant.id }},
+      sampling_date: '{{ plant.sampling_date|date:'Y-m-d' }}',
+      plant_species: '{{ plant.plant_species }}',
+      common_name: '{{ plant.plant_common_name }}',
+      growth_stage: '{{ plant.growth_stage }}',
+      description: '{{ plant.description }}',
+      latitude: {{ plant.sampling_location.latitude }},
+      longitude: {{ plant.sampling_location.longitude }},
+      barangay: '{{ plant.sampling_location.location.barangay }}',
+      city: '{{ plant.sampling_location.location.city }}',
+      province: '{{ plant.sampling_location.location.province }}',
+      region: '{{ plant.sampling_location.location.region }}',
+      country: '{{ plant.sampling_location.location.country }}',
+      soil_composition: '{{ plant.sampling_location.environmental_conditions_id.soil_composition }}',
+      temperature: {{ plant.sampling_location.environmental_conditions_id.temperature }},
+      humidity: {{ plant.sampling_location.environmental_conditions_id.humidity }},
+      altitude: {{ plant.sampling_location.environmental_conditions_id.altitude }},
+      topography: '{{ plant.sampling_location.environmental_conditions_id.topography }}',
+      image_path: '{{ plant.image_path }}'
+    })">Edit</button></p>
+    <p><button class="w3-button w3-light-grey w3-block" onclick="deletePlant({{ plant.id }}, '{{ plant.plant_species }}')">Delete</button></p>
+  </div>
+  {% empty %}
+  <div class="w3-col">
+    <p>No plants to manage yet.</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
